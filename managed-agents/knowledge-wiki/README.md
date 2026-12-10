@@ -33,6 +33,14 @@ python codex_wiki.py ask --wiki ./codex-build/wiki "Какие выводы по
 модели. Облачный динамический workflow, биллинг и версионирование Managed Agents
 относятся к оригинальному режиму блокнота.
 
+Для другой предметной области передайте `--domain-profile путь/к/профилю.md`
+или задайте `KNOWLEDGE_WIKI_DOMAIN_PROFILE`. В профиле укажите цели, типы
+страниц, границы отбора и требования к доказательствам. Сборка использует его
+как `_schema.md` при извлечении, разборе вопросов, сверке и организации страниц.
+В отчётах остаются все прочитанные файлы. Если при проверке документ оказался
+вне предметной области, поле `excluded` сохраняет имя и основание исключения.
+В `run.json` записываются имя и SHA-256 применённого профиля.
+
 *A knowledge wiki for agentic retrieval that keeps its sources and its conflicts. For developers whose agents answer repeated questions over a slow-changing set of documents. A tutorial: run it top to bottom once on the worked example, then point it at your own corpus.*
 
 ![How it works: build the wiki, then ask it read-only.](assets/wiki_how_it_works.png)
