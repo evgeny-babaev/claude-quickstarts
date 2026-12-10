@@ -3,3 +3,5 @@ example_data/deal_room_real/
 __pycache__/
 _exec_*.ipynb
 .env
+codex-build/
+.codex-wiki-*/

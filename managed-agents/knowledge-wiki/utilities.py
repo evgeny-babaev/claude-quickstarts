@@ -2130,7 +2130,7 @@ def batch_documents(doc_files, batch_chars=120_000):
     "part n of N", one part per batch. Returns a list of batches, each a list of (file name, text)."""
     batches, current, size = [], [], 0
     for f in doc_files:
-        text = Path(f).read_text()
+        text = Path(f).read_text(encoding="utf-8-sig")
         if len(text) > batch_chars:
             first = text.split("\n", 1)[0]
             if first.startswith("[SOURCE:") and first.endswith("]"):
