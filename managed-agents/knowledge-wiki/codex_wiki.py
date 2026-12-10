@@ -11,6 +11,7 @@ import sys
 import tempfile
 from pathlib import Path, PureWindowsPath
 
+from dotenv import dotenv_values
 import utilities as kw
 
 
@@ -45,6 +46,15 @@ def json_text(value):
 
 def save_json(path, value):
     path.write_text(json_text(value) + "\n", encoding="utf-8")
+
+
+def configured_profile():
+    explicit = os.getenv("KNOWLEDGE_WIKI_DOMAIN_PROFILE")
+    if explicit:
+        return Path(explicit)
+    root = PROMPTS.parent
+    local = dotenv_values(root / ".env", interpolate=False).get("KNOWLEDGE_WIKI_DOMAIN_PROFILE")
+    return root / local if local else None
 
 
 def codex_command():
@@ -306,7 +316,7 @@ def main():
     b.add_argument("--docs", type=Path, required=True)
     b.add_argument("--output", type=Path, required=True)
     b.add_argument("--context", default="База знаний по предоставленным документам.")
-    b.add_argument("--domain-profile", type=Path, default=os.getenv("KNOWLEDGE_WIKI_DOMAIN_PROFILE"),
+    b.add_argument("--domain-profile", type=Path, default=configured_profile(),
                    help="Markdown с целью, онтологией и правилами домена вместо профиля сделки.")
     b.set_defaults(handler=build)
     q = sub.add_parser("ask", help="Задать вопрос собранной вики.")
